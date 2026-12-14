@@ -38,7 +38,7 @@ router.get("/:id", async (req, res) => {
     res.json(result);
   } catch (error) {
     console.error("Erro ao buscar artista: ", error);
-    res.status(500).json({ error: "Erro ao busca artista" });
+    res.status(500).json({ error: "Erro ao buscar artista" });
   }
 });
 

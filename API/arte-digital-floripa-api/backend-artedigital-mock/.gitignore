@@ -8,6 +8,7 @@ node_modules/
 # Pastas de build/compilação
 dist/
 build/
+coverage/
 
 # Arquivos do sistema operacional ou editores
 .DS_Store
