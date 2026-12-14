@@ -27,7 +27,8 @@ export default function ArtworkPage() {
   const width = artwork.largura || artwork.width;
   const height = artwork.altura || artwork.height;
   const dimensions =
-    width && height ? `${width}x${height} cm` : "Dimensões não informadas";
+    artwork.dimensoes ||
+    (width && height ? `${width}x${height} px` : "Dimensões não informadas");
 
   const artistName = artist?.name || artist?.nome || "Artista do Acervo";
   const summaryText =

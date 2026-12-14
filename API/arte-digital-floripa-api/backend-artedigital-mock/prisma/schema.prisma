@@ -27,6 +27,7 @@ model artworks {
   category    String?  @db.VarChar(100)
   medium      String?  @db.VarChar(255)
   description String?
+  dimensoes   String?  @db.VarChar(100)
   remote_url  String
   largura     Int
   altura      Int
