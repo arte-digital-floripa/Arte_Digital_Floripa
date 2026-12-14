@@ -6,6 +6,7 @@ import ArtistsPage from "../pages/ArtistsPage";
 import ArtistDetailPage from "../pages/ArtistDetailPage";
 import ArtworkPage from "../pages/ArtworkPage";
 import VirtualMuseumPage from "../pages/VirtualMuseumPage";
+import VirtualGalleryViewerPage from "../pages/VirtualGalleryViewerPage";
 import AboutPage from "../pages/AboutPage";
 import NotFoundPage from "../pages/NotFoundPage";
 
@@ -17,11 +18,15 @@ export default function AppRoutes() {
         <Route path="/artistas" element={<ArtistsPage />} />
         <Route path="/artistas/:id" element={<ArtistDetailPage />} />
         <Route path="/obras/:id" element={<ArtworkPage />} />
+        <Route path="/museu-virtual" element={<VirtualMuseumPage />} />
         {/* <Route path="/lugares" element={<PlacesPage />} /> */}
         <Route path="/sobre" element={<AboutPage />} />
       </Route>
       <Route element={<CleanLayout />}>
-        <Route path="/museu-virtual" element={<VirtualMuseumPage />} />
+        <Route
+          path="/museu-virtual/:sala"
+          element={<VirtualGalleryViewerPage />}
+        />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

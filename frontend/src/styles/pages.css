@@ -16,9 +16,10 @@
   color: var(--color-text-secondary);
 }
 
-/* Deixa o Header transparente sobreposto ao Hero na Home e em Artistas */
+/* Deixa o Header transparente sobreposto ao Hero na Home, em Artistas e no Museu Virtual */
 .main-layout:has(.home-page) .navbar-header,
-.main-layout:has(.artists-page) .navbar-header {
+.main-layout:has(.artists-page) .navbar-header,
+.main-layout:has(.virtual-museum-hub-page) .navbar-header {
   position: absolute;
   top: 0;
   left: 0;
@@ -1136,7 +1137,217 @@
 }
 
 /* ==========================================================================
-   BLOCO 6: PAGINA MUSEU VIRTUAL 360 (VirtualMuseumPage.jsx | Rota: "/museu-virtual")
+   BLOCO 6A: HUB DO MUSEU VIRTUAL (VirtualMuseumPage.jsx | Rota: "/museu-virtual")
+   Prefixo de classes da pagina: .virtual-museum-hub-page, .vm-*
+   ========================================================================== */
+.virtual-museum-hub-page {
+  width: 100%;
+  background-color: var(--color-surface-work-detail);
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-hub-hero {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  background-image: url("/img/hero-museu-virtual.webp");
+  background-size: cover;
+  background-position: center 45%;
+  overflow: hidden;
+}
+
+.vm-hub-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(22, 25, 30, 0.68) 0%,
+    rgba(22, 25, 30, 0.32) 36%,
+    rgba(22, 25, 30, 0.06) 100%
+  );
+}
+
+.vm-hub-list-section {
+  width: 100%;
+  background-color: var(--color-surface-work-detail);
+  padding: 52px 32px 76px;
+}
+
+.vm-hub-list-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.vm-gallery-card {
+  position: relative;
+  width: 100%;
+  min-height: 370px;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--color-surface-ink);
+  box-shadow: 0 14px 36px rgba(13, 13, 11, 0.14);
+  display: flex;
+  align-items: stretch;
+}
+
+.vm-gallery-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+}
+
+.vm-gallery-card:hover .vm-gallery-card-bg {
+  transform: scale(1.03);
+}
+
+.vm-gallery-card-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vm-gallery-card--left .vm-gallery-card-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 13, 11, 0.94) 0%,
+    rgba(13, 13, 11, 0.72) 38%,
+    rgba(13, 13, 11, 0.24) 68%,
+    rgba(13, 13, 11, 0.08) 100%
+  );
+}
+
+.vm-gallery-card--right .vm-gallery-card-scrim {
+  background: linear-gradient(
+    270deg,
+    rgba(13, 13, 11, 0.94) 0%,
+    rgba(13, 13, 11, 0.72) 38%,
+    rgba(13, 13, 11, 0.24) 68%,
+    rgba(13, 13, 11, 0.08) 100%
+  );
+}
+
+.vm-gallery-card-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 44px 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.vm-gallery-card--left .vm-gallery-card-content {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.vm-gallery-card--right .vm-gallery-card-content {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.vm-gallery-card-header {
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+}
+
+.vm-gallery-card--left .vm-gallery-card-header {
+  align-items: flex-start;
+}
+
+.vm-gallery-card--right .vm-gallery-card-header {
+  align-items: flex-end;
+}
+
+.vm-gallery-card-accent {
+  display: block;
+  width: 40px;
+  height: 2.5px;
+  background-color: var(--color-accent-primary);
+  margin-bottom: 18px;
+}
+
+.vm-gallery-card-title {
+  font-family: var(--font-serif-display);
+  font-size: 46px;
+  line-height: 1.12;
+  font-weight: 400;
+  color: var(--color-surface-default);
+  margin: 0 0 12px;
+}
+
+.vm-gallery-card-subtitle {
+  font-family: var(--font-sans-primary);
+  font-size: 15px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+  max-width: 390px;
+}
+
+.vm-gallery-card-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: var(--color-accent-primary);
+  color: var(--color-surface-ink);
+  font-family: var(--font-sans-primary);
+  font-size: 15px;
+  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.vm-gallery-card-btn:hover {
+  background-color: #ff866b;
+  transform: translateY(-2px);
+}
+
+/* Seletor rapido entre galerias dentro do visualizador 360 */
+.vm-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 5px;
+  border-radius: 999px;
+  flex-wrap: wrap;
+}
+
+.vm-switcher-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans-primary);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.vm-switcher-pill:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.vm-switcher-pill.active {
+  background-color: var(--color-accent-primary);
+  color: var(--color-surface-ink);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   BLOCO 6B: VISUALIZADOR MUSEU VIRTUAL 360 (VirtualGalleryViewerPage.jsx | Rota: "/museu-virtual/:sala")
    Prefixo de classes da pagina: .virtual-museum-*
    ========================================================================== */
 .virtual-museum-page {
@@ -1684,6 +1895,51 @@
   }
 
   /* Pagina Museu Virtual no Mobile */
+  .vm-hub-hero {
+    height: 280px;
+  }
+
+  .vm-hub-list-section {
+    padding: 28px 16px 48px;
+  }
+
+  .vm-hub-list-container {
+    gap: 20px;
+  }
+
+  .vm-gallery-card {
+    min-height: 280px;
+    border-radius: 14px;
+  }
+
+  .vm-gallery-card--right .vm-gallery-card-scrim {
+    background: linear-gradient(
+      90deg,
+      rgba(13, 13, 11, 0.92) 0%,
+      rgba(13, 13, 11, 0.68) 55%,
+      rgba(13, 13, 11, 0.2) 100%
+    );
+  }
+
+  .vm-gallery-card-content {
+    padding: 28px 24px;
+    gap: 24px;
+  }
+
+  .vm-gallery-card--right .vm-gallery-card-content,
+  .vm-gallery-card--right .vm-gallery-card-header {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .vm-gallery-card-title {
+    font-size: 32px;
+  }
+
+  .vm-gallery-card-subtitle {
+    font-size: 14px;
+  }
+
   .virtual-museum-page {
     padding: 16px;
   }
