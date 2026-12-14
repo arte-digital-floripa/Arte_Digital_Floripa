@@ -1150,22 +1150,27 @@
 .vm-hub-hero {
   position: relative;
   width: 100%;
-  height: 460px;
-  background-image: url("/img/hero-museu-virtual.webp");
+  min-height: 540px;
+  background-color: var(--color-surface-charcoal);
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(13, 13, 11, 0.96) 0%,
+      rgba(13, 13, 11, 0.86) 36%,
+      rgba(13, 13, 11, 0.48) 64%,
+      rgba(13, 13, 11, 0.16) 100%
+    ),
+    url("/img/hero-museu-virtual.webp");
   background-size: cover;
-  background-position: center 45%;
+  background-position: right 42%;
+  display: flex;
+  align-items: center;
+  padding: 140px 89px 72px;
   overflow: hidden;
 }
 
-.vm-hub-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(22, 25, 30, 0.68) 0%,
-    rgba(22, 25, 30, 0.32) 36%,
-    rgba(22, 25, 30, 0.06) 100%
-  );
+.vm-hub-hero-subtitle {
+  margin-bottom: 0;
 }
 
 .vm-hub-list-section {
@@ -1896,7 +1901,9 @@
 
   /* Pagina Museu Virtual no Mobile */
   .vm-hub-hero {
-    height: 280px;
+    min-height: 440px;
+    padding: 120px 24px 48px;
+    background-position: center;
   }
 
   .vm-hub-list-section {

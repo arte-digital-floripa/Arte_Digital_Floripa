@@ -1,15 +1,56 @@
 import { Link } from "react-router-dom";
+import { useArtists } from "../hooks/useArtists";
+import { useArtworks } from "../hooks/useArtworks";
 import { VIRTUAL_GALLERIES } from "../data/virtualGalleries";
 
 export default function VirtualMuseumPage() {
+  const { artists } = useArtists();
+  const { artworks } = useArtworks();
+
   return (
     <div className="virtual-museum-hub-page">
-      {/* Banner superior com a identidade visual do acervo */}
+      {/* BLOCO 1: Hero adaptado da Home com a catedral sem moldura */}
       <section className="vm-hub-hero" aria-label="Museu Virtual">
-        <div className="vm-hub-hero-overlay" />
+        <div className="home-hero-content">
+          <div className="home-hero-brand-row">
+            <span className="home-hero-accent-line" />
+            <span className="home-hero-brand">ARTE DIGITAL FLORIPA</span>
+          </div>
+
+          <h1 className="home-hero-headline">
+            A memoria artistica de Florianopolis em um novo espaco.
+          </h1>
+
+          <p className="home-hero-subtitle vm-hub-hero-subtitle">
+            Obras, artistas e lugares que fazem parte da historia da cidade,
+            agora acessiveis digitalmente.
+          </p>
+        </div>
       </section>
 
-      {/* Lista de galerias virtuais 360° */}
+      {/* BLOCO 2: Estatísticas do Acervo (mesmo padrão da Home) */}
+      <section className="home-stats-section">
+        <div className="home-stats-grid">
+          <div className="home-stat-item">
+            <span className="home-stat-value">{artworks.length || 95}</span>
+            <span className="home-stat-label">obras digitalizadas</span>
+          </div>
+          <div className="home-stat-item">
+            <span className="home-stat-value">{artists.length || 53}</span>
+            <span className="home-stat-label">artistas</span>
+          </div>
+          <div className="home-stat-item">
+            <span className="home-stat-value">8</span>
+            <span className="home-stat-label">locais</span>
+          </div>
+          <div className="home-stat-item">
+            <span className="home-stat-value">{VIRTUAL_GALLERIES.length}</span>
+            <span className="home-stat-label">galerias virtuais</span>
+          </div>
+        </div>
+      </section>
+
+      {/* BLOCO 3: Lista de galerias virtuais 360° */}
       <section className="vm-hub-list-section">
         <div className="vm-hub-list-container">
           {VIRTUAL_GALLERIES.map((gallery) => (
