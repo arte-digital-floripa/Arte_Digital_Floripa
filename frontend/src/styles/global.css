@@ -23,3 +23,21 @@ a {
   text-decoration: none;
   color: inherit;
 }
+
+/* Garante que o footer permaneça sempre ancorado no rodapé da tela,
+   inclusive durante o carregamento assíncrono das páginas */
+.main-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-layout > main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-layout > main > * {
+  flex: 1 0 auto;
+}
