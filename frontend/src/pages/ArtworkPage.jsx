@@ -46,8 +46,8 @@ export default function ArtworkPage() {
   const gallerySlug =
     gallerySlugByCategory[(artwork.category || "").trim().toLowerCase()] || "";
   const virtualGalleryPath = gallerySlug
-    ? `/museu-virtual/${gallerySlug}?obra=${artwork.id}`
-    : `/museu-virtual?obra=${artwork.id}`;
+    ? `/galeria-virtual/${gallerySlug}?obra=${artwork.id}`
+    : `/galeria-virtual?obra=${artwork.id}`;
 
   return (
     <div className="artwork-detail-page">

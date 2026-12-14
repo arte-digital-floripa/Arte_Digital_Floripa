@@ -10,7 +10,7 @@ export default function VirtualMuseumPage() {
   return (
     <div className="virtual-museum-hub-page">
       {/* BLOCO 1: Hero adaptado da Home com a catedral sem moldura */}
-      <section className="vm-hub-hero" aria-label="Museu Virtual">
+      <section className="vm-hub-hero" aria-label="Galeria Virtual">
         <div className="home-hero-content">
           <div className="home-hero-brand-row">
             <span className="home-hero-accent-line" />
@@ -74,7 +74,7 @@ export default function VirtualMuseumPage() {
                 </div>
 
                 <Link
-                  to={`/museu-virtual/${gallery.slug}`}
+                  to={`/galeria-virtual/${gallery.slug}`}
                   className="vm-gallery-card-btn"
                 >
                   <span>Entrar na galeria</span>
