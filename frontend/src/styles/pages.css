@@ -1407,6 +1407,10 @@
   color: rgba(255, 255, 255, 0.78);
 }
 
+.vm-subtitle-mobile {
+  display: none;
+}
+
 .virtual-museum-actions {
   display: flex;
   align-items: center;
@@ -1969,8 +1973,19 @@
     font-size: 13px;
   }
 
+  .vm-subtitle-desktop {
+    display: none;
+  }
+
+  .vm-subtitle-mobile {
+    display: inline;
+  }
+
   .virtual-museum-actions {
     width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     gap: 10px;
   }
 
@@ -1992,7 +2007,10 @@
 
   .virtual-museum-actions .home-cta-btn {
     width: 100%;
-    height: 42px;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0 auto;
+    height: 44px;
     font-size: 15px;
   }
 }
