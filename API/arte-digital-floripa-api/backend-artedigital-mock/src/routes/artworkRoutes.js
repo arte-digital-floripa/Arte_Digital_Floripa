@@ -24,7 +24,7 @@ router.get("/:id", async (req, res) => {
       where: { id: id },
     });
 
-    // verifica se o artista existe
+    // verifica se a obra existe
 
     if (!result) {
       return res.status(404).json({
@@ -34,8 +34,8 @@ router.get("/:id", async (req, res) => {
 
     res.json(result);
   } catch (error) {
-    console.error("Erro ao buscar artista: ", error);
-    res.status(500).json({ error: "Erro ao busca obra" });
+    console.error("Erro ao buscar obra: ", error);
+    res.status(500).json({ error: "Erro ao buscar obra" });
   }
 });
 
