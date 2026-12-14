@@ -7,11 +7,10 @@ import FilterTag from "../components/common/FilterTag/FilterTag";
 
 const ARTIST_THEMES = [
   "Todos",
-  "Contemporâneo",
-  "Manezinho",
-  "Pintura",
-  "Escultura",
-  "Fotografia",
+  "Paisagem",
+  "Figura Humana",
+  "Religiosidade",
+  "Objetos e Documentos",
 ];
 
 export default function ArtistsPage() {
@@ -30,14 +29,16 @@ export default function ArtistsPage() {
     const target = activeTheme.toLowerCase();
     const artistCategory = (artist.category || "").toLowerCase();
     const artworkCategories = Array.isArray(artist.artworks)
-      ? artist.artworks.map((w) => (w.category || "").toLowerCase()).join(" ")
+      ? artist.artworks
+          .map((w) => `${w.category || ""} ${w.medium || ""}`.toLowerCase())
+          .join(" ")
       : "";
     const fallbackText = `${artist.name || ""} ${artist.bio || ""}`.toLowerCase();
 
     return (
       artistCategory.includes(target) ||
       artworkCategories.includes(target) ||
-      fallbackText.includes(target.slice(0, 5))
+      fallbackText.includes(target)
     );
   });
 
