@@ -31,7 +31,14 @@ export default function VirtualGalleryViewerPage() {
             <div className="virtual-museum-heading">
               <h1 className="virtual-museum-title">{currentGallery.title}</h1>
               <p className="virtual-museum-subtitle">
-                Arraste o mouse ou toque na tela para explorar a galeria em 360°
+                <span className="vm-subtitle-desktop">
+                  Arraste para explorar em 360° e clique sobre uma obra para ver
+                  os detalhes
+                </span>
+                <span className="vm-subtitle-mobile">
+                  Arraste para explorar em 360° e toque sobre uma obra para ver
+                  os detalhes
+                </span>
               </p>
             </div>
           </div>
