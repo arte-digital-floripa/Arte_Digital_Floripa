@@ -3,6 +3,7 @@ import { useArtists } from "../hooks/useArtists";
 import { useArtworks } from "../hooks/useArtworks";
 import ArtistCard from "../components/cards/ArtistCard/ArtistCard";
 import ArtworkCard from "../components/cards/ArtworkCard/ArtworkCard";
+import { VIRTUAL_GALLERIES } from "../data/virtualGalleries";
 
 export default function HomePage() {
   const { artists, loading: loadingArtists } = useArtists();
@@ -90,7 +91,7 @@ export default function HomePage() {
             <span className="home-stat-label">locais</span>
           </div>
           <div className="home-stat-item">
-            <span className="home-stat-value">12</span>
+            <span className="home-stat-value">{VIRTUAL_GALLERIES.length}</span>
             <span className="home-stat-label">experiencias virtuais</span>
           </div>
         </div>

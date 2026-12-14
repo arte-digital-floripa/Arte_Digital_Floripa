@@ -38,6 +38,17 @@ export default function ArtworkPage() {
     artist?.biografia ||
     "Sem resumo cadastrado para esta obra.";
 
+  const gallerySlugByCategory = {
+    paisagem: "paisagem",
+    "figura humana": "figura-humana",
+    religiosidade: "religiosidade",
+  };
+  const gallerySlug =
+    gallerySlugByCategory[(artwork.category || "").trim().toLowerCase()] || "";
+  const virtualGalleryPath = gallerySlug
+    ? `/museu-virtual/${gallerySlug}?obra=${artwork.id}`
+    : `/museu-virtual?obra=${artwork.id}`;
+
   return (
     <div className="artwork-detail-page">
             {/* BLOCO 1: Palco da Obra direto na página */}
@@ -81,11 +92,8 @@ export default function ArtworkPage() {
           </div>
 
           <div className="artwork-actions-column">
-            <Link
-              to={`/museu-virtual?obra=${artwork.id}`}
-              className="artwork-action-btn"
-            >
-              Ver galeria virtual do artista
+            <Link to={virtualGalleryPath} className="artwork-action-btn">
+              Ver galeria virtual
             </Link>
 
             <button
