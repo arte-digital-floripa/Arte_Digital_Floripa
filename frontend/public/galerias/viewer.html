@@ -229,7 +229,52 @@
 </style>
     
     
-  </head>
+  <style>
+  /* Ajuste responsivo dos pontos de informacao (i) para nao cobrir as obras */
+  .hs.hs-artwork {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+  }
+  .hs.hs-artwork .hs-dot {
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    left: 4px;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  .hs.hs-artwork:before {
+    border-width: 1.5px;
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  @media (max-width: 768px) {
+    .hs.hs-artwork {
+      width: 26px;
+      height: 26px;
+      margin-left: -13px;
+      margin-top: -13px;
+    }
+    .hs.hs-artwork .hs-dot {
+      top: 5px;
+      right: 5px;
+      bottom: 5px;
+      left: 5px;
+      font-size: 10px;
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .hs.hs-artwork:before {
+      top: 2px;
+      right: 2px;
+      bottom: 2px;
+      left: 2px;
+      border-width: 1px;
+    }
+  }
+</style>
+</head>
   <body>
     <div id="root"></div>
     <script>
