@@ -81,10 +81,10 @@ export default function Header() {
           <li>
             <NavLink
               className="nav-item-link"
-              to="/museu-virtual"
+              to="/galeria-virtual"
               onClick={closeMenu}
             >
-              Museu Virtual
+              Galeria Virtual
             </NavLink>
           </li>
           <li>

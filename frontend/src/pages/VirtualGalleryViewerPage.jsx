@@ -48,7 +48,7 @@ export default function VirtualGalleryViewerPage() {
               {VIRTUAL_GALLERIES.map((g) => (
                 <Link
                   key={g.slug}
-                  to={`/museu-virtual/${g.slug}`}
+                  to={`/galeria-virtual/${g.slug}`}
                   className={`vm-switcher-pill ${
                     g.slug === currentGallery.slug ? "active" : ""
                   }`.trim()}
@@ -65,7 +65,7 @@ export default function VirtualGalleryViewerPage() {
             )}
 
             <Link
-              to="/museu-virtual"
+              to="/galeria-virtual"
               className="home-cta-btn home-cta-btn-inverse"
             >
               Todas as Galerias
@@ -77,7 +77,7 @@ export default function VirtualGalleryViewerPage() {
           <iframe
             key={currentGallery.slug}
             src={`/galerias/viewer.html?sala=${currentGallery.slug}`}
-            title={`${currentGallery.title} - Museu Virtual 360°`}
+            title={`${currentGallery.title} - Galeria Virtual 360°`}
             className="virtual-museum-iframe"
             allowFullScreen
           />

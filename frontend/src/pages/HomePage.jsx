@@ -49,7 +49,7 @@ export default function HomePage() {
               </svg>
             </Link>
             <Link
-              to="/museu-virtual"
+              to="/galeria-virtual"
               className="home-cta-btn home-cta-btn-inverse"
             >
               <svg
@@ -68,7 +68,7 @@ export default function HomePage() {
                 />
                 <polygon points="10,8.5 16,12 10,15.5" fill="currentColor" />
               </svg>
-              <span>Museu Virtual</span>
+              <span>Galeria Virtual</span>
             </Link>
           </div>
 
@@ -92,7 +92,7 @@ export default function HomePage() {
           </div>
           <div className="home-stat-item">
             <span className="home-stat-value">{VIRTUAL_GALLERIES.length}</span>
-            <span className="home-stat-label">experiencias virtuais</span>
+            <span className="home-stat-label">galerias virtuais</span>
           </div>
         </div>
       </section>
@@ -146,18 +146,18 @@ export default function HomePage() {
         <div className="home-museum-container">
           <div className="home-museum-eyebrow">
             <span className="home-hero-accent-line" />
-            <span>ENTRE NO</span>
+            <span>ENTRE NA</span>
           </div>
 
-          <h2 className="home-museum-title">Museu Virtual</h2>
+          <h2 className="home-museum-title">Galeria Virtual</h2>
 
           <p className="home-museum-desc">
             Explore as galerias e viva uma experiencia imersiva em 360 graus
             pelas obras do acervo.
           </p>
 
-          <Link to="/museu-virtual" className="home-cta-btn">
-            Entrar no museu virtual
+          <Link to="/galeria-virtual" className="home-cta-btn">
+            Entrar na galeria virtual
           </Link>
         </div>
       </section>
